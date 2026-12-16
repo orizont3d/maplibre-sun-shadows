@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Alexa Cristina (MapTheClouds)
+     SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>maplibre-sun-shadows demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; color: #1d1d1d; }
+      #map { position: absolute; inset: 0; }
+      .panel {
+        position: absolute; top: 12px; left: 12px; width: min(320px, calc(100% - 24px)); max-height: calc(100% - 24px);
+        overflow: auto; box-sizing: border-box; padding: 12px 14px; background: #ffffff; border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      }
+      .panel h1 { font-size: 16px; margin: 0 0 6px; }
+      .panel h2 { font-size: 14px; margin: 12px 0 4px; }
+      .panel p { margin: 0 0 8px; }
+      .panel label { display: block; font-weight: 600; margin: 8px 0 2px; }
+      .panel input[type='range'] { width: 100%; }
+      .panel input:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+      .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+      .row label { display: inline; font-weight: 400; margin: 0; }
+      .big { font-size: 20px; font-weight: 700; }
+      .muted { color: #555555; }
+    </style>
+  </head>
+  <body>
+    <div id="map" role="region" aria-label="Map of a synthetic block with buildings, trees and their shadows"></div>
+    <section class="panel" aria-labelledby="title">
+      <h1 id="title">Sun shadows</h1>
+      <p class="muted">Synthetic buildings and trees, flat ground, time zone Europe/Bucharest.</p>
+      <label for="day">Day</label>
+      <input type="date" id="day" value="2026-06-21" />
+      <label for="time">Local time</label>
+      <input type="range" id="time" min="240" max="1320" step="5" value="840" aria-describedby="sun" />
+      <p><output id="clock" for="time" class="big">14:00</output></p>
+      <p id="sun"></p>
+      <h2>Main street</h2>
+      <p id="street" aria-live="polite"></p>
+      <div class="row"><input type="checkbox" id="arc" checked /><label for="arc">Show the Sun's path</label></div>
+      <div class="row"><input type="checkbox" id="disc" checked /><label for="disc">Show the Sun's disc</label></div>
+      <p class="muted">Arrow keys move the time by 5 minutes, Page Up / Page Down by an hour.</p>
+    </section>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
